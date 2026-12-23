@@ -1,0 +1,37 @@
+{
+  "name": "sol-rent-reclaim",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Non-custodial Solana tool to close SPL token sub-accounts, burn balances and reclaim rent.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build && node scripts/build-pages.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.15",
+    "@solana/wallet-adapter-backpack": "0.1.14",
+    "@solana/wallet-adapter-base": "0.9.28",
+    "@solana/wallet-adapter-glow": "0.1.18",
+    "@solana/wallet-adapter-phantom": "0.9.30",
+    "@solana/wallet-adapter-react": "0.15.40",
+    "@solana/wallet-adapter-solflare": "0.6.34",
+    "@solana/wallet-standard-wallet-adapter-react": "1.1.8",
+    "@solana/web3.js": "1.99.0",
+    "buffer": "6.0.3",
+    "lucide-react": "1.95.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-node-polyfills": "0.28.0"
+  }
+}
