@@ -1,4 +1,5 @@
 import {
+  ArrowLeftRight,
   ArrowDown,
   Flame,
   Layers,
@@ -126,6 +127,9 @@ export function Hero({
           </span>
           <span className="chip">
             <Flame size={15} aria-hidden="true" /> 支持烧毁余额
+          </span>
+          <span className="chip">
+            <ArrowLeftRight size={15} aria-hidden="true" /> SOL ⇄ wSOL
           </span>
         </div>
       </div>

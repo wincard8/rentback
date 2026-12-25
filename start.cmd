@@ -2,6 +2,13 @@
 setlocal
 cd /d "%~dp0"
 
+rem Keep esbuild/Vite temporary files inside the project. Some environments
+rem deny write/delete access to the system TEMP directory, which breaks Vite's
+rem dependency optimizer and leaves the page stuck on an error overlay.
+if not exist ".tmp" mkdir ".tmp"
+set "TEMP=%CD%\.tmp"
+set "TMP=%CD%\.tmp"
+
 set "LOCAL_NODE_DIR=C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin"
 set "LOCAL_PNPM=C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pnpm\bin\pnpm.mjs"
 

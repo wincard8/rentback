@@ -29,6 +29,8 @@ RentBack 是一个纯前端、非托管的网页工具：
 - **安全默认值**：只自动选中余额为零、可直接关闭的账户。
 - **烧毁保险栓**：选择有余额账户后，确认窗口必须手动勾选“理解不可逆”才能继续；疑似 NFT 会额外提醒。
 - **wSOL 解包**：wSOL 账户不会被烧毁，关闭时会自动解包为 SOL 并返还。
+- **SOL ⇄ wSOL**：页面内提供包装/解包面板。可以把任意 SOL 金额包装为 wSOL；也可以一键解包全部 wSOL，
+  同时关闭 wSOL 关联账户并回收其租金。
 - **执行前复核**：签名前再次读取链上状态，任何所选账户的余额 / 关闭权限发生变化时中止，避免误烧。
 - **分批签名**：按交易字节数自动拆分，避免超过 Solana 的 1232 字节限制。
 - **RPC 自定义**：内置公共节点预设，也可以填入 Helius、QuickNode 等自定义 RPC，并自动识别主网 / 开发网。
@@ -91,6 +93,15 @@ Windows 下也可以直接双击 [`start.cmd`](start.cmd)：脚本优先使用�
 
 交易较多时会拆成多笔。每一笔都会单独请求钱包签名；请逐笔确认，不要关闭用于签名的钱包弹窗。
 
+### 5. SOL ⇄ wSOL 包装与解包
+
+- 扫描完成后，在“SOL ⇄ wSOL”面板的左侧输入要包装的 SOL 数量，点击“包装为 wSOL”并在钱包中确认。
+  第一次包装会自动创建 wSOL 关联账户（ATA），因此需要额外支付该账户的租金；解包时会返还。
+- 右侧显示当前 wSOL 关联账户余额。点击“解包全部为 SOL”会关闭该 ATA，把全部 wSOL 和账户租金一并转回 SOL。
+  原生 wSOL 账户只支持整体解包，不能只解包其中一部分。
+- 如果钱包里还有额外的 wSOL 账户（非 ATA），可以继续在下方子账户列表中单独关闭并回收。
+- 包装和解包都会显示预估网络费；金额不足、需要创建 ATA 或余额不足时，按钮会禁用并给出提示。
+
 ## 处理规则与限制
 
 满足以下条件的代币账户才可处理：
@@ -129,9 +140,11 @@ Windows 下也可以直接双击 [`start.cmd`](start.cmd)：脚本优先使用�
 
 - [`src/lib/solana.ts`](src/lib/solana.ts)：RPC 扫描、Token-2022 / SPL Token 解析、交易打包与费用计算。
 - [`src/lib/execute.ts`](src/lib/execute.ts)：执行前复核、逐批签名 / 发送 / 确认、错误处理。
+- [`src/lib/wrap.ts`](src/lib/wrap.ts)：SOL 包装为 wSOL、wSOL 解包与账户关闭逻辑。
 - [`src/hooks/useTokenScan.ts`](src/hooks/useTokenScan.ts)：扫描状态与代币元数据加载。
 - [`src/components/FlowModal.tsx`](src/components/FlowModal.tsx)：确认、进度与结果窗口。
 - [`src/components/AccountsPanel.tsx`](src/components/AccountsPanel.tsx)：账户表格、筛选与批量选择。
+- [`src/components/WrapPanel.tsx`](src/components/WrapPanel.tsx)：SOL ⇄ wSOL 面板。
 
 ## 已验证
 
@@ -143,6 +156,10 @@ Windows 下也可以直接双击 [`start.cmd`](start.cmd)：脚本优先使用�
   全部清除。交易：
   [`2bnGCoX3wr7tPERKvDJuTUyND68pNE9sS16orx3MCPVb5L87DtRS4dsw2omtSZfhtv7Sfz8FwhnMUVwaTvqGGdBe`](https://explorer.solana.com/tx/2bnGCoX3wr7tPERKvDJuTUyND68pNE9sS16orx3MCPVb5L87DtRS4dsw2omtSZfhtv7Sfz8FwhnMUVwaTvqGGdBe?cluster=devnet)
   （Devnet）。
+- Devnet SOL ⇄ wSOL 测试：首次包装自动创建 wSOL ATA，随后追加包装；最后一次解包关闭 ATA。三次交易均确认成功，
+  解包时同时收回了 wSOL 余额和账户租金。
+- 页面端到端测试：在 Devnet 模式下使用注入的测试钱包，通过页面的“SOL ⇄ wSOL”面板包装 0.002 SOL，
+  再点击“解包全部为 SOL”；两次交易均由页面发起并确认成功，面板余额和钱包余额正确刷新。
 - 主网只进行了只读扫描与交易打包测试，没有在真实主网资金上执行烧毁。首次使用建议先用不常用的小额钱包或在
   Devnet 上验证。
 

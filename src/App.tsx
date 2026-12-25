@@ -35,6 +35,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { StatsGrid } from './components/StatsGrid';
 import { Toaster } from './components/Toaster';
 import { WalletModal } from './components/WalletModal';
+import { WrapPanel } from './components/WrapPanel';
 
 // web3.js adds a custom "solana-client" header, which turns every RPC call into
 // a CORS preflight. Many public gateways do not allow that header, so strip it
@@ -313,6 +314,10 @@ function AppContent({
     void scan.refresh();
   }, [scan.refresh]);
 
+  const handleSoftRefresh = useCallback(() => {
+    void scan.refresh();
+  }, [scan.refresh]);
+
   const handleSelectEmpty = useCallback(() => {
     setSelectedIds(
       new Set(
@@ -413,6 +418,17 @@ function AppContent({
               emptyClosable={summary.emptyClosable}
               balanceCount={counts.balance}
               solBalance={scan.solBalance}
+            />
+          )}
+
+          {hasWallet && clusterReady && (
+            <WrapPanel
+              key={ownerAddress ?? 'wrap'}
+              status={effectiveStatus}
+              accounts={scan.accounts}
+              solBalance={scan.solBalance}
+              priorityFeeMicroLamports={settings.priorityFeeMicroLamports}
+              onRefresh={handleSoftRefresh}
             />
           )}
 

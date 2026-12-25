@@ -102,7 +102,7 @@ function stateChangedReason(
   return null;
 }
 
-async function confirmSignature(
+export async function confirmSignature(
   connection: Connection,
   signature: string,
   lastValidBlockHeight: number,
